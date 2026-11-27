@@ -4,7 +4,7 @@
  const totalPages=S.reduce((n,m)=>n+m.pages.length,0);
  const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const f=n=>Number.isFinite(Number(n))?Number(Number(n).toFixed(4)).toLocaleString('en-US',{maximumFractionDigits:4}):String(n);
- function empty(){return {lastLesson:C[0].id,read:[],recall:{},trials:{},reviews:{},slideMarks:[],slideStars:[],lastSlide:{module:1,page:5},practiceAttempts:[],labRuns:{}};}
+ function empty(){return {lastLesson:C[0].id,read:[],recall:{},trials:{},reviews:{},slideMarks:[],slideStars:[],lastSlide:{module:1,page:5},practiceAttempts:[],labRuns:{},examPractice:null};}
  function clean(raw){
   const s={...empty(),...(raw&&typeof raw==='object'?raw:{})};
   s.lastLesson=Object.hasOwn(index,s.lastLesson)?s.lastLesson:C[0].id;
@@ -18,6 +18,7 @@
   const slide=s.lastSlide;if(!slide||!Number.isInteger(slide.module)||slide.module<1||slide.module>6||!Number.isInteger(slide.page)||slide.page<1||slide.page>S[slide.module-1].pages.length)s.lastSlide={module:1,page:5};
   s.practiceAttempts=Array.isArray(s.practiceAttempts)?s.practiceAttempts.filter(a=>a&&typeof a.correct==='boolean'&&Number.isFinite(a.time)&&typeof a.area==='string').slice(0,200):[];
   for(const id of Object.keys(s.reviews)){const r=s.reviews[id];if(!Object.hasOwn(index,id)||!r||!Number.isFinite(r.due)||!['again','good','easy'].includes(r.rating))delete s.reviews[id];}
+  s.examPractice=window.OSQuiz.clean(s.examPractice);
   return s;
  }
  let state;try{state=clean(JSON.parse(localStorage.getItem(KEY)||'null'));}catch{state=empty();}
@@ -33,7 +34,7 @@
  function sidebar(){document.querySelector('#module-select').innerHTML=S.map(m=>`<button class="module-check ${((route[0]==='learn'&&Number(route[1])===m.id)||(route[0]==='lesson'&&index[route[1]]?.module===m.id)||(route[0]==='slides'&&Number(route[1])===m.id))?'checked':''}" data-module="${m.id}"><span class="module-number">${m.id}</span><span><span class="module-mini">MODULE ${m.id}</span><span class="module-name">${e(m.title)}</span></span></button>`).join('');}
  function render(){
   sidebar();const page=route[0];document.querySelectorAll('.topbar nav [data-page]').forEach(b=>{const on=b.dataset.page===page||(page==='lesson'&&b.dataset.page==='learn');b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  if(page==='home')home();else if(page==='learn')learn();else if(page==='lesson')lesson();else if(page==='lab')lab();else if(page==='slides')slides();else if(page==='practice')practice();else if(page==='progress')progress();else if(page==='formulas')formulas();else if(page==='clarifications')clarifications();else home();
+  if(page==='home')home();else if(page==='learn')learn();else if(page==='lesson')lesson();else if(page==='lab')lab();else if(page==='slides')slides();else if(page==='quiz')window.OSQuiz.render(main,{get:()=>state.examPractice,set:value=>{state.examPractice=value;save();},source,footer,attempt:(module,correct)=>{state.practiceAttempts.unshift({area:'Module '+module+' quiz',correct,time:Date.now()});state.practiceAttempts=state.practiceAttempts.slice(0,200);save();}});else if(page==='practice')practice();else if(page==='progress')progress();else if(page==='formulas')formulas();else if(page==='clarifications')clarifications();else home();
  }
  function home(){
   const due=C.filter(l=>state.reviews[l.id]?.due<=Date.now());

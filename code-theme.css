@@ -1,0 +1,11 @@
+/* Semantic editor colors for the explicitly labeled algorithm pseudocode. */
+:root{--syntax-bg:#f4f6f7;--syntax-fg:#242b34;--syntax-comment:#506844;--syntax-keyword:#873ba2;--syntax-string:#97441f;--syntax-function:#6d5104;--syntax-number:#216c48;--syntax-operator:#394754}
+html[data-mode=dark]{--syntax-bg:#161d26;--syntax-fg:#e1e8ef;--syntax-comment:#a3ba95;--syntax-keyword:#d6a5ed;--syntax-string:#f0b49a;--syntax-function:#e4dba0;--syntax-number:#b7dba4;--syntax-operator:#dce4ee}
+.review-code pre{background:var(--syntax-bg);color:var(--syntax-fg)}
+.review-code code .token.comment{color:var(--syntax-comment)}
+.review-code code .token.keyword,.review-code code .token.boolean{color:var(--syntax-keyword)}
+.review-code code .token.string{color:var(--syntax-string)}
+.review-code code .token.function,.review-code code .token.class-name,.review-code code .token.builtin{color:var(--syntax-function)}
+.review-code code .token.number{color:var(--syntax-number)}
+.review-code code .token.operator,.review-code code .token.punctuation{color:var(--syntax-operator)}
+@media print{.review-code pre{background:#f5f5f5;color:#111}.review-code .token{color:#111!important}}

@@ -2,12 +2,16 @@
 
 A comprehensive study companion for six Applied Operating Systems course modules.
 
-Live site: https://angelowww11.github.io/Applied_Os_Reviewer/
+Live site: [Kernel Club](https://angelowww11.github.io/Applied_Os_Reviewer/)
+
+[Reviewer Notes](https://angelowww11.github.io/Applied_Os_Reviewer/reviewer.html) · [Concept and situation quiz](https://angelowww11.github.io/Applied_Os_Reviewer/index.html#quiz)
 
 - 47 independently written lessons: concept explanations, progressive worked examples, your own attempt, and recall.
 - Seven editable calculation labs: CPU scheduling; memory allocation; paging/segmentation; page replacement; disk scheduling; file allocation/disk timing; and supplemental average-cost/search-space models.
 - Six unchanged original PDFs and all 292 rendered pages with zoom, bookmarks, readable extracted text, and source links.
 - Fresh numerical practice, a formula guide, explicit calculation conventions, and slide clarifications.
+- A continuous Reviewer Notes tab with all 47 complete lessons, 72 term definitions, 18 situations, and 12 additional computation walkthroughs.
+- A 360-question bank with 60 questions per module. Each session supports 1–60 questions. The bank includes 144 calculation questions with full worked steps.
 - Light/dark/automatic appearance, three palettes, larger reading text, reduced motion, and a mobile layout.
 - Local progress and review scheduling with JSON export/import. No accounts or automatic cross-device progress synchronization.
 
@@ -17,7 +21,7 @@ Use any static web server in this folder, for example `python -m http.server 809
 
 ## Numerical verification
 
-Run `node tests/calculations.cjs`. Tests check module answers, idle time, burst conservation, translation bounds, fragmentation, compaction, the Belady example, all six disk algorithms, and storage arithmetic. The computation engine is separate from rendering in `engine.js`.
+Run `node tests/calculations.cjs` and `node tests/reviewer.cjs`. The first suite checks the existing calculation engine. The second checks the 360-question bank and recomputes all 144 numerical cases with independent oracles. It also checks session bounds, malformed saved data, and preservation of the complete original teaching text from all 47 lessons. The computation engine remains separate from rendering in `engine.js`.
 
 ## Course material and conventions
 
@@ -28,3 +32,32 @@ Numerical models state assumptions in the interface. In particular, Round Robin 
 Supplementary conceptual references: [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/) and [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html). Original course modules remain available separately.
 
 Deploy using GitHub Pages from the `main` branch, repository root. `.nojekyll` preserves static assets. Fonts include their OFL license files.
+
+## Continuous Reviewer Notes
+
+The notes keep every original lesson explanation, example step, reason, caution, and recall answer. Lists separate the terms and supporting facts. All worked steps stay open. The original lessons, numerical practice, calculation labs, and PDF reader remain available.
+
+The notes include 27 formulas with rendered mathematical notation and explicit conditions. They show six original figures and four labeled algorithm pseudocode examples. Syntax colors distinguish keywords, functions, numbers, and comments in the pseudocode. The examples illustrate decisions rather than code names to memorize.
+
+The questions test concepts, situations, and computations. They do not ask for arbitrary slide labels, demo names, or historical product statistics. Numerical questions state their units and conventions. Feedback explains the rule and the result. Calculation feedback shows the full trace or arithmetic.
+
+Quiz sessions and attempts use the existing progress file. Export and import include the quiz state with the lesson and slide progress. Publishing provides access across devices; progress remains local until a backup is transferred.
+
+## Edit and rebuild
+
+The reviewed concept questions are in `tools/quiz-source.txt`. The deterministic calculation cases are in `tools/build_questions.cjs`. Added note definitions and formulas are in `tools/reviewer-content.cjs`. The note generator reads the complete teaching source in `course.js`.
+
+Run these commands after changing the sources:
+
+```sh
+node tools/build_questions.cjs
+node tools/build_reviewer.cjs
+node tests/calculations.cjs
+node tests/reviewer.cjs
+```
+
+The generated website runs without a build step. Rebuilding the sources uses Node.js and the bundled libraries. It needs no downloaded packages.
+
+KaTeX 0.19.1 renders formulas during generation. Its local CSS and WOFF2 fonts support the static output. PrismJS 1.30.0 supplies the pseudocode colors. Both libraries include their MIT licenses under `assets/`. The reading page needs no runtime mathematics or syntax script.
+
+Browser checks cover saved sessions, correct and incorrect feedback, session completion, the 60-question limit, retained lesson and slide progress, and the new note links. The notes fit 320-pixel screens. The interface preserves the existing light/dark palettes and larger reading-text preference.
