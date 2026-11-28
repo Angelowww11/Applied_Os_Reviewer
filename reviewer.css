@@ -1,5 +1,19 @@
 /* Kernel Club's continuous reading surface. Colors and fonts come from design.css. */
 *{box-sizing:border-box}
+/* Reading notes use open explanations and solved examples, without quiz cards. */
+.review-source-detail{margin:30px 0;padding-top:6px;scroll-margin-top:110px}
+.review-definition-list,.review-reference ul{padding-left:1.3em}
+.review-definition-list>li,.review-reference li{margin:12px 0}
+.review-source-figure{margin:28px 0}
+.review-source-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.review-source-figure figcaption{font-size:13px;line-height:1.7;color:var(--muted);margin:10px 0}
+.review-source-worked{margin:30px 0;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:110px}
+.review-source-worked>ol,.review-explained-example>ol{padding-left:1.4em}
+.review-source-worked li,.review-explained-example li{margin:12px 0}
+.review-source-result{padding-left:16px;border-left:3px solid var(--accent);line-height:1.85}
+.review-explained-example h5{font:700 1rem/1.5 'DM Sans',sans-serif;margin:22px 0 10px}
+.review-reference{margin:26px 0}
+@media print{.review-source-figure{break-inside:avoid}.review-source-figure img{max-height:130mm;object-fit:contain}.review-source-worked{break-before:auto}}
 body.reviewer-page{margin:0;background:var(--bg);color:var(--ink);font:calc(16px * var(--reading-scale,1))/1.85 'DM Sans','Segoe UI',sans-serif}
 .reviewer-page a{color:var(--accent-ink);text-underline-offset:.2em}
 .reviewer-page a:focus-visible,.reviewer-page summary:focus-visible,.reviewer-page [tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}

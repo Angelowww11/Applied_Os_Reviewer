@@ -2,6 +2,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 global.window={};require('../course.js');require('../sources.js');require('../questions.js');
+const reference=require('../tools/note-facts.cjs'),details=require('../tools/source-details.cjs');
 global.document={addEventListener(){}};require('../quiz.js');
 const bank=window.OS_QUESTIONS,lessons=window.OS_COURSE,ids=new Set();
 const near=(a,b)=>assert(Math.abs(a-b)<.000001,`${a} != ${b}`);
@@ -101,14 +102,14 @@ const html=fs.readFileSync(path.join(__dirname,'../reviewer.html'),'utf8');
 const decode=s=>s.replace(/<[^>]*>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const plain=decode(html),normalized=s=>s.replace(/\s+/g,' ').trim();
 for(const l of lessons){
- const values=[l.title,l.idea,l.pitfall,l.example.given,l.example.result,...l.blocks.flatMap(b=>[b.title,b.text]),...l.example.steps.flatMap(s=>[s.title,s.math,s.why]),...l.recall.flatMap(r=>[r.q,r.a])];
+ const values=[l.title,l.idea,l.pitfall,l.example.given,reference.results[l.id]||l.example.result,...l.blocks.flatMap(b=>[b.title,b.text]),...l.example.steps.flatMap(s=>[s.title,s.math,s.why]),...reference.facts(l).flat()];
  for(const value of values)assert(plain.includes(normalized(value)),`${l.id}: Missing original teaching text: ${value.slice(0,80)}`);
  assert(html.includes(`id="${l.id}"`));
 }
-assert.equal((html.match(/<math /g)||[]).length,27);
+assert.equal((html.match(/<math /g)||[]).length,27+details.sections.flatMap(s=>s.math||[]).length);
 assert.equal((html.match(/class="language-python"/g)||[]).length,4);
 assert.equal((html.match(/class="review-original"/g)||[]).length,6);
 assert(!/katex-error/.test(html));
 const css=fs.readFileSync(path.join(__dirname,'../assets/katex/katex.min.css'),'utf8');
 for(const match of css.matchAll(/url\(([^)]+)\)/g))assert(fs.existsSync(path.join(__dirname,'../assets/katex',match[1].replace(/["']/g,''))),`Missing math font ${match[1]}`);
-console.log(`Validated 360 questions, ${numeric} independently recomputed cases, session bounds, and complete original text from 47 lessons.`);
+console.log(`Validated 360 questions, ${numeric} independently recomputed cases, session bounds, and explanations, worked steps, and factual references from 47 lessons.`);

@@ -10,7 +10,7 @@ Live site: [Kernel Club](https://angelowww11.github.io/Applied_Os_Reviewer/)
 - Seven editable calculation labs: CPU scheduling; memory allocation; paging/segmentation; page replacement; disk scheduling; file allocation/disk timing; and supplemental average-cost/search-space models.
 - Six unchanged original PDFs and all 292 rendered pages with zoom, bookmarks, readable extracted text, and source links.
 - Fresh numerical practice, a formula guide, explicit calculation conventions, and slide clarifications.
-- A continuous Reviewer Notes tab with all 47 complete lessons, 72 term definitions, 18 situations, and 12 additional computation walkthroughs.
+- A continuous Reviewer Notes tab with 47 lesson explanations, 69 detailed source sections, factual references, and 22 fully solved source examples. Quiz prompts stay in Practice.
 - A 360-question bank with 60 questions per module. Each session supports 1–60 questions. The bank includes 144 calculation questions with full worked steps.
 - Light/dark/automatic appearance, three palettes, larger reading text, reduced motion, and a mobile layout.
 - Local progress and review scheduling with JSON export/import. No accounts or automatic cross-device progress synchronization.
@@ -23,7 +23,7 @@ Use any static web server in this folder, for example `python -m http.server 809
 
 Run `node tests/calculations.cjs` and `node tests/reviewer.cjs`. The first suite checks the existing calculation engine. The second checks the 360-question bank and recomputes all 144 numerical cases with independent oracles. It also checks session bounds, malformed saved data, and preservation of the complete original teaching text from all 47 lessons. The computation engine remains separate from rendering in `engine.js`.
 
-Run `node tests/answer-feedback.cjs` to check all answer explanations and their shuffled-choice mappings. This check also confirms that the original questions, full notes, six PDFs, and rendered slides remain unchanged.
+Run `node tests/answer-feedback.cjs` to check all answer explanations and their shuffled-choice mappings. This check also confirms the original questions and course assets. It checks retained note explanations after the authorized reading-notes revision.
 
 ## Course material and conventions
 
@@ -37,9 +37,13 @@ Deploy using GitHub Pages from the `main` branch, repository root. `.nojekyll` p
 
 ## Continuous Reviewer Notes
 
-The notes keep every original lesson explanation, example step, reason, caution, and recall answer. Lists separate the terms and supporting facts. All worked steps stay open. The original lessons, numerical practice, calculation labs, and PDF reader remain available.
+The notes keep the lesson explanations, worked steps, reasons, and cautions. Factual labels replace the earlier recall questions. The reading page has no quiz prompts, answer choices, or quiz controls. Terms, lists, comparisons, figures, and solved examples form the reading flow. All worked steps stay open. Practice and the original PDF reader remain separate.
 
-The notes include 27 formulas with rendered mathematical notation and explicit conditions. They show six original figures and four labeled algorithm pseudocode examples. Syntax colors distinguish keywords, functions, numbers, and comments in the pseudocode. The examples illustrate decisions rather than code names to memorize.
+The notes include 32 formulas with rendered mathematical notation and explicit conditions. Original figures and four labeled algorithm pseudocode examples accompany the explanations. Syntax colors distinguish keywords, functions, numbers, and comments in the pseudocode. The examples illustrate decisions rather than code names to memorize.
+
+The detailed source audit adds the passive-program/active-process distinction, system and user processes, CPU/I/O bursts, creation and termination, all PCB fields, scheduler events, memory-binding stages, disk management, free-space representations, and the image-only virus tables. The 22 source walkthroughs include complete CPU timelines, fixed and variable memory allocation, replacement traces, disk routes, and the source password-space model.
+
+The notes identify source inconsistencies beside the relevant explanation. These include the process text/context wording, the compaction example attributed to best fit alone, mismatched LOOK labels, and mixed mean/full-search password times. All six PDFs and 292 page images remain unchanged.
 
 The questions test concepts, situations, and computations. They do not ask for arbitrary slide labels, demo names, or historical product statistics. Numerical questions state their units and conventions. Feedback explains the rule and the result. Calculation feedback shows the full trace or arithmetic.
 
@@ -51,6 +55,8 @@ Quiz sessions and attempts use the existing progress file. Export and import inc
 
 The reviewed concept questions are in `tools/quiz-source.txt`. The deterministic calculation cases are in `tools/build_questions.cjs`. Added note definitions and formulas are in `tools/reviewer-content.cjs`. The note generator reads the complete teaching source in `course.js`.
 
+`tools/source-details.cjs` holds the source-page additions. `tools/source-walkthroughs.cjs` holds the solved source examples independently of the quiz bank. `tools/note-facts.cjs` supplies factual reference labels. The notes generator writes `tools/source-notes-map.json`, which accounts for all 292 PDF pages, including front matter and references.
+
 Incorrect concept-choice explanations are in `tools/answer-reasons.txt`. Numerical explanations are in `tools/answer-feedback.cjs`. The question generator includes both sources automatically. Choice text identifies each explanation, so shuffled answer positions retain the correct reasoning.
 
 Run these commands after changing the sources:
@@ -61,6 +67,7 @@ node tools/build_reviewer.cjs
 node tests/calculations.cjs
 node tests/reviewer.cjs
 node tests/answer-feedback.cjs
+node tests/note-source-details.cjs
 ```
 
 The generated website runs without a build step. Rebuilding the sources uses Node.js and the bundled libraries. It needs no downloaded packages.

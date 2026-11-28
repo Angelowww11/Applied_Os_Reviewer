@@ -1,0 +1,58 @@
+/* Turn the earlier recall prompts into factual note labels. No questions appear in the notes. */
+const labels={
+ 'os-purpose':['Hardware coordination','Resource allocation','OS goals'],
+ 'os-services':['Usage records','Process information exchange','Protection and accounting'],
+ 'os-types':['Real-time requirement','Batch processing','Time sharing on one CPU'],
+ 'interrupts':['Next instruction','System call','State after I/O completion'],
+ 'kernel-modes':['Central OS component','Privileged instructions','Source mode-bit convention'],
+ 'architectures':['SMP arrangement','IaaS service layer','Virtualization and emulation'],
+ 'process-states':['Process definition','Waiting only for CPU allocation','State after the required I/O completes'],
+ 'pcb-context':['Saved process information','Context-switch work','Six switches at 0.25 ms each'],
+ 'schedulers':['Ready-process selection','Admission and multiprogramming degree','Concurrency on one CPU'],
+ 'cpu-metrics':['Waiting with AT = 2, BT = 4, CT = 10','Response with AT = 2 and first start = 3','First-start subtraction after preemption'],
+ 'fcfs':['P3 completion in the lesson example','P4 waiting in the lesson example','Gap before the next arrival'],
+ 'sjf':['P1 at time 0 in the lesson example','P3 waiting in the lesson example','Mean waiting in the lesson example'],
+ 'srtf':['P1 remaining work at time 1','P2’s preemption condition','P1 response in the lesson example'],
+ 'priority-np':['Numeric priorities 2 and 5, lower number ranks higher','P2 waiting in the lesson example','Higher-ranked arrival under nonpreemption'],
+ 'priority-p':['Equal-priority arrival in the lesson example','P3 waiting in the lesson example','Mean waiting in the lesson example'],
+ 'round-robin':['P1 completion in the lesson example','P1 waiting in the lesson example','Two remaining milliseconds with a 3 ms quantum'],
+ 'binding':['Relocation during execution','Runtime translation hardware','Routine loaded when called'],
+ 'relocation':['Logical offset zero','Base 2,000 and valid offset 73','Length 100 with offset 100'],
+ 'fixed-fit':['First fit: first 4 KiB job','Best fit: first 4 KiB job','Admitted count under the stated first-fit queue'],
+ 'fragmentation':['8 KiB partition holding 6 KiB','Source user-capacity denominator','Two separate 4 KiB fixed partitions and a 6 KiB job'],
+ 'dynamic-memory':['Coalescing and live jobs','Combined free capacity: 30 + 26 KiB','50 KiB request with separated 30 and 26 KiB holes'],
+ 'paging-address':['Logical 13, page size 4: page number','Logical 13, page size 4: offset','Page 3 in frame 2: translated physical byte'],
+ 'address-bits':['1,024-byte page offset width','16-bit logical address with 4,096-byte pages','Unchanged field in basic paging'],
+ 'paging-waste':['4,096 bytes in 2,048-byte pages: tail waste','4,097 bytes in 2,048-byte pages: allocated pages','4,097 bytes in 2,048-byte pages: tail waste'],
+ 'segmentation':['Segment 3, offset 852 in the source table','Offset equal to length','Segment-table entry fields'],
+ 'virtual-locality':['Initial residency under demand paging','Repeated loops and demand paging','Legal nonresident pages'],
+ 'page-fault-cost':['Dirty bit','2 ms in nanoseconds','Clean victim with an unchanged backing copy'],
+ 'fifo-pages':['Initial absent-page loads','FIFO hit and load order','20 references with 15 faults: hits'],
+ 'lru-pages':['LRU hit and recency','LRU victim','20 references with 12 faults: hits'],
+ 'optimal-pages':['Reference information used','Resident never needed again','Future knowledge in an online OS'],
+ 'belady':['9 faults in 12 references','Anomaly in the source example','Initial state for each capacity comparison'],
+ 'disk-geometry':['One revolution at 6,000 RPM','Mean rotational wait at 6,000 RPM','Track-positioning delay'],
+ 'free-space':['1,024-block bitmap size','Source bitmap bit 0','Counting a free run'],
+ 'file-allocation':['Start block 10 and length 4: last block','Grouped data-block addresses','Physical adjacency under linked allocation'],
+ 'file-overhead':['512-byte block with 4-byte embedded link: payload','512-byte index with 4-byte pointers: entry count','4 pointer bytes out of 512: percentage'],
+ 'disk-fcfs':['Distance from 183 to 37','Source FCFS movement','Absolute-distance rule'],
+ 'disk-sstf':['Nearest request from 53: 37 versus 65','Distance from 67 to 37','Source SSTF movement'],
+ 'disk-scan':['Unrequested endpoint in the downward sweep','Source SCAN-down movement','Effect of changing initial direction'],
+ 'disk-look':['Upward LOOK reversal in the source example','Return requests below 53','Source LOOK-up movement'],
+ 'disk-cscan':['Final track with 200 zero-based tracks','Counted wrap from 199 to 0','Source C-SCAN movement'],
+ 'disk-clook':['Wrap destination after 183','Unused endpoint 199 in the source example','Source counted-wrap C-LOOK movement'],
+ 'survivability':['Restoring essential service','Improving future defenses','Off-site backup purpose'],
+ 'security-breaches':['DoS impact','Trap door / backdoor','Accidental damage'],
+ 'malware':['Self-contained spreading','Deceptive usefulness','Time-bomb trigger'],
+ 'social-attacks':['Smishing channel','Spear-phishing targeting','Suspicious-request verification'],
+ 'defense-auth':['Firewall role','Recipient decryption key','Identity versus permission'],
+ 'passwords':['Ten digits, three independent positions, repetition allowed','Password plus another password','Human choice and Aᴸ']
+};
+const replacements={
+ 'fifo-pages':['Initial loads of absent pages count as faults.','A hit leaves FIFO insertion order unchanged.',null],
+ 'lru-pages':['Every LRU hit updates the page’s last-use record.',null,null],
+ 'belady':[null,null,'Start each compared capacity with empty frames under the stated model.']
+};
+function facts(lesson){return lesson.recall.map((item,i)=>[labels[lesson.id][i],replacements[lesson.id]?.[i]||item.a]);}
+const results={binding:'Binding determines the stage at which addresses are resolved. Loading determines when code enters memory. Linking determines when code references are connected.'};
+module.exports={facts,results};

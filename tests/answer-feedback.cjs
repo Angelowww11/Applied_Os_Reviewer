@@ -45,6 +45,12 @@ for(const q of bank){
 }
 assert.equal(calculations,144);
 for(const [file,digest] of Object.entries(baseline.files)){
+ if(file==='reviewer.html'){
+  // The next authorized task expands the notes and removes their quiz prompts.
+  const plain=fs.readFileSync(path.join(root,file),'utf8').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+  for(const passage of JSON.parse(fs.readFileSync(path.join(root,'tools/notes-retained.json'),'utf8')))assert(plain.includes(passage),`Retained note passage missing: ${passage.slice(0,80)}`);
+  continue;
+ }
  const content=/\.(js|html)$/.test(file)?fs.readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n'):fs.readFileSync(path.join(root,file));
  assert.equal(hash(content),digest,`Preserved course file changed: ${file}`);
 }
@@ -63,4 +69,4 @@ assert(html.indexOf('answer-feedback.js')<html.indexOf('quiz.js'));
 assert(/answer-feedback\.js\?v=3" defer/.test(html));
 assert(/questions\.js\?v=3" defer/.test(html));
 assert(/quiz\.css\?v=3/.test(html));
-console.log(`Checked ${bank.length} complete choice explanations, ${states} shuffled feedback states, ${calculations} worked solutions, safe text, and ${Object.keys(baseline.files).length} unchanged course files.`);
+console.log(`Checked ${bank.length} complete choice explanations, ${states} shuffled feedback states, ${calculations} worked solutions, safe text, unchanged course assets, and retained note explanations.`);
