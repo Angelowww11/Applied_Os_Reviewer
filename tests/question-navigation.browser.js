@@ -1,0 +1,47 @@
+(async()=>{
+ const os=!!window.OSQuiz,check=(value,message)=>{if(!value)throw Error(message);};
+ const read=()=>JSON.parse(localStorage.getItem(os?'kernel-club-progress-v1':'framework-party-it0049-v1'));
+ const data=()=>os?read().examPractice:read(),session=()=>data().session,ids=s=>os?s.ids:s.queue;
+ const bank=os?OS_QUESTIONS:STUDY_DATA.questions,lookup=Object.fromEntries(bank.map(q=>[q.id,q]));
+ const selector={setting:os?'#oq-shuffle':'#run-shuffle',count:os?'#oq-count':'#run-count',module:os?'#oq-module':'#practice-module',previous:os?'[data-oq-prev]':'[data-prev]',shuffle:os?'[data-oq-shuffle]':'[data-shuffle-remaining]',next:os?'[data-oq-next]':'[data-next]',choice:os?'data-oq-choice':'data-option'};
+ const click=s=>{const button=document.querySelector(s);check(button,'Missing '+s);check(!button.disabled,'Disabled '+s);button.click();};
+ const answer=correct=>{const s=session(),q=lookup[ids(s)[s.cursor]],value=correct?q.answer:q.choices.find(c=>c!==q.answer);click(`[${selector.choice}="${s.options[q.id].indexOf(value)}"]`);};
+ check(document.querySelector(selector.setting).checked,'Shuffle defaults on');
+ const module=document.querySelector(selector.module);module.value='2';module.dispatchEvent(new Event('change',{bubbles:true}));
+ const count=document.querySelector(selector.count);count.value='5';count.dispatchEvent(new Event('change',{bubbles:true}));
+ const setting=document.querySelector(selector.setting);setting.checked=false;setting.dispatchEvent(new Event('change',{bubbles:true}));
+ if(os)document.querySelector('#os-quiz-setup').requestSubmit();else click('[data-start="quiz"]');
+ const expected=bank.filter(q=>q.module===2).slice(0,5);
+ check(JSON.stringify(ids(session()))===JSON.stringify(expected.map(q=>q.id)),'Ordered questions when shuffle is off');
+ for(const q of expected)check(JSON.stringify(session().options[q.id])===JSON.stringify(q.choices),'Original choice order when shuffle is off');
+ check(document.querySelector(selector.previous).disabled,'No previous before question one');
+ answer(false);click(selector.next);answer(true);click(selector.next);
+ const before=JSON.parse(JSON.stringify(session())),records=JSON.stringify(data().records),history=JSON.stringify(data().history);
+ click(selector.previous);check(session().cursor===1,'Back to question two');
+ check(document.querySelectorAll(`[${selector.choice}]:disabled`).length===4,'Answered choices stay saved and locked');
+ click(selector.previous);check(session().cursor===0,'Back to question one');
+ click(selector.shuffle);
+ const mixed=session();
+ check(mixed.cursor===0,'Shuffle keeps the current answered position');
+ check(JSON.stringify(ids(mixed).slice(0,2))===JSON.stringify(ids(before).slice(0,2)),'Answered questions stay in place');
+ check(JSON.stringify(ids(mixed).slice(2))!==JSON.stringify(ids(before).slice(2)),'Unanswered questions actually change order');
+ check(JSON.stringify([...ids(mixed)].sort())===JSON.stringify([...ids(before)].sort()),'Same five questions');
+ check(JSON.stringify(mixed.answers)===JSON.stringify(before.answers),'Answers do not change');
+ for(const id of ids(before).slice(0,2))check(JSON.stringify(mixed.options[id])===JSON.stringify(before.options[id]),'Answered choice positions remain fixed');
+ for(const id of ids(before).slice(2))check(JSON.stringify(mixed.options[id])!==JSON.stringify(before.options[id]),'Unanswered choices change order');
+ check(JSON.stringify(data().records)===records&&JSON.stringify(data().history)===history,'Back and shuffle do not grade again');
+ click(selector.next);click(selector.next);check(session().cursor===2,'Forward returns to unanswered question');
+ const saved=JSON.stringify(session());click(os?'[data-oq-exit]':'.session-head [data-page="home"]');
+ click(os?'[data-oq-resume]':'[data-resume]');check(JSON.stringify(session())===saved,'Save and resume retain shuffled order and cursor');
+ while(session()){answer(true);click(selector.next);}
+ check(data().history[0].correct===4&&data().history[0].total===5,'Final score remains four of five');
+ if(os)click('[data-oq-setup]');else click('[data-page="practice"]');
+ check(!document.querySelector(selector.setting).checked,'Shuffle preference stays off until changed');
+ document.querySelector(selector.setting).checked=true;document.querySelector(selector.setting).dispatchEvent(new Event('change',{bubbles:true}));
+ document.querySelector(selector.count).value='1';document.querySelector(selector.count).dispatchEvent(new Event('change',{bubbles:true}));
+ if(os)document.querySelector('#os-quiz-setup').requestSubmit();else click('[data-start="quiz"]');
+ const only=JSON.stringify(session().options);click(selector.shuffle);check(JSON.stringify(session().options)!==only,'One-question sessions still shuffle choices');
+ sessionStorage.setItem('question-tools-checkpoint',JSON.stringify(session()));
+ check(document.documentElement.scrollWidth<=innerWidth,'No page overflow');
+ return {passed:true,site:os?'Applied OS':'Web',shufflePreference:true,unansweredQuestionsAndChoices:true,backAndForward:true,savedAnswers:true,resume:true,score:'4/5',singleQuestionShuffle:true};
+})()

@@ -85,3 +85,13 @@ The simple notes retain all 22 complete source walkthroughs. The diagrams explai
 The supplied `Print.pdf` remains a local reference. It is not part of the published files. `tools/simple-notes-map.json` records its fingerprint and the 42 topic mappings. Corrections distinguish ready queues, execution context, segment limits, compaction, disk-layout assumptions, and historical password guidance.
 
 Edit the plain-language topic content in `tools/simple-notes.cjs`. Edit the shared diagram renderer in `tools/note-illustrations.cjs`. Rebuild both reading pages with `node tools/build_reviewer.cjs`. Run `node tests/simple-notes.cjs` with the existing calculation, note-preservation, and answer-feedback checks.
+
+## Shuffle and question navigation
+
+Use **Shuffle questions and choices** when you start a quiz. Turn it off to use the original question and choice order.
+
+Use **Shuffle remaining** to mix unanswered questions and choices. Answered questions and their choice positions stay fixed.
+
+Use **Previous question** to review an earlier answer. Navigation does not add attempts or change the recorded score. Saved sessions keep their order and position.
+
+Run `node tests/question-tools.cjs` to check shuffling and answer preservation. `tests/question-navigation.browser.js` checks the controls in an isolated browser session.

@@ -1,0 +1,8 @@
+/* Small session controls extend the existing study interface. */
+.shuffle-setting{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.7;color:var(--ink);margin:0 0 22px}
+.shuffle-setting input[type=checkbox]{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent)}
+.question-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.question-tools .secondary{font-size:13px;min-height:42px}
+.question-tools .secondary:disabled{opacity:.5;cursor:default}
+.question-tools-note{font-size:12px;line-height:1.7;color:var(--muted);margin:-8px 0 20px}
+@media(max-width:420px){.question-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.question-tools .secondary{padding:10px 8px;font-size:12px;white-space:normal}.shuffle-setting{font-size:13px;gap:9px}}
