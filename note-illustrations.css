@@ -1,0 +1,16 @@
+/* Figures use the site's saved palette in both reading versions. */
+.note-illustration{margin:30px 0;padding:20px 0;border-block:1px solid var(--line);min-width:0;break-inside:avoid;scroll-margin-top:110px}
+.note-figure-title{font-weight:700;font-size:1rem;line-height:1.5;margin:0 0 18px;color:var(--accent-ink)}
+.note-illustration figcaption{font-size:.83rem;line-height:1.8;color:var(--muted);margin-top:14px;max-width:72ch}
+.note-diagram-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:6px 0 12px}
+.note-svg{display:block;width:100%;min-width:640px;height:auto;color:var(--ink);font-family:'DM Sans','Segoe UI',sans-serif;font-size:14px}
+.note-svg text{fill:var(--ink)}.note-svg .note-axis{font-size:12px}.note-svg .note-bold{font-weight:700}
+.note-flow{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:0;padding:0;counter-reset:flow}
+.note-flow>li{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--surface-2);padding:16px 18px;border-radius:7px;border-inline-start:3px solid var(--accent);font-size:.9rem;line-height:1.65}
+.note-flow>li>strong{font-weight:700;color:var(--accent-ink)}.note-flow>li>span{color:var(--ink)}
+.notes-view-switch{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:0 0 30px;font-size:13px}
+.notes-view-switch a{display:inline-block;padding:8px 15px;border-radius:6px;text-decoration:none;background:var(--surface-2);color:var(--muted)}
+.notes-view-switch a[aria-current=page]{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+.notes-view-switch a:focus-visible,.note-diagram-scroll:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(max-width:540px){.note-flow{grid-template-columns:1fr;gap:11px}.note-illustration{margin:25px 0;padding:18px 0}.note-figure-title{font-size:15px}.note-illustration figcaption{font-size:12px}}
+@media print{.notes-view-switch{display:none}.note-svg{min-width:0}.note-diagram-scroll{overflow:visible}.note-flow>li{break-inside:avoid}.note-illustration{break-inside:avoid}.note-svg text{fill:#111}.note-svg{color:#111}}

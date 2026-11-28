@@ -1,0 +1,43 @@
+/* Cornell notebook: a keyword margin, a reading column, and one summary band. */
+.simple-page{--sheet-width:1120px}
+.simple-page .review-layout{max-width:1490px;grid-template-columns:210px minmax(0,1fr);gap:32px;padding:35px 30px 0}
+.simple-page #review-main{min-width:0;max-width:var(--sheet-width)}
+.simple-page .review-sidebar>a{display:block;margin-block:15px}
+.simple-cover{padding:5px 12px 30px;max-width:780px}
+.simple-cover h1{font:650 clamp(36px,4vw,48px)/1.12 Bricolage,'Segoe UI',sans-serif;letter-spacing:-.035em;margin:15px 0 18px;text-wrap:balance}
+.simple-cover h1 span{color:var(--accent-ink)}
+.simple-cover>p{max-width:65ch}.simple-cover .simple-intro{font-size:1.15rem;line-height:1.7;color:var(--ink)}
+.cornell-label{font:700 .67rem/1.5 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 15px}
+.simple-reading-guide{border-inline-start:3px solid var(--accent);padding:6px 0 6px 17px;color:var(--muted);font-size:.9rem}
+.simple-module{margin:0 0 65px;scroll-margin-top:105px;min-width:0}
+.simple-module-header{padding:26px 28px 32px;border-top:3px solid var(--accent);background:var(--surface);border-radius:10px 10px 0 0}
+.simple-module-header h2{font:650 clamp(28px,3.5vw,40px)/1.18 Bricolage,sans-serif;letter-spacing:-.03em;margin:8px 0 18px}
+.simple-module-header>p:not(.cornell-label){color:var(--muted);max-width:70ch}
+.simple-topic-index{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;font-size:12px;line-height:1.6;margin-top:25px}
+.simple-topic-index a{text-decoration:none}
+.cornell-topic{background:var(--surface);border:1px solid var(--line);margin:0 0 24px;border-radius:9px;overflow:clip;scroll-margin-top:100px;min-width:0}
+.cornell-heading{display:flex;align-items:baseline;gap:16px;background:var(--accent-soft);padding:17px 24px;border-bottom:1px solid var(--line)}
+.cornell-heading>span{font-size:12px;letter-spacing:.02em;font-weight:700;color:var(--accent-ink);flex:none}
+.cornell-heading h3{font:600 23px/1.35 Bricolage,sans-serif;margin:0;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.cornell-grid{display:grid;grid-template-columns:155px minmax(0,1fr)}
+.cornell-cues{padding:26px 17px;background:repeating-linear-gradient(to bottom,transparent 0 30px,var(--line) 30px 31px);border-inline-end:2px solid var(--line);font-size:12px;line-height:1.7;min-width:0}
+.cornell-cues ul{list-style:none;padding:0;margin:0 0 25px;display:grid;gap:13px}.cornell-cues li{font-weight:600;color:var(--accent-ink)}
+.cornell-cues a{font-size:11px;text-decoration:none}.cornell-notes{padding:27px 28px 30px;min-width:0;line-height:1.85}
+.simple-definitions{margin:0}.simple-definitions>div{margin:0 0 20px}.simple-definitions dt{font-size:.95em;font-weight:700;color:var(--ink);display:inline}
+.simple-definitions dt:after{content:' — ';font-weight:400;color:var(--muted)}.simple-definitions dd{display:inline;margin:0;font-size:.95em}
+.simple-definitions>div:after{content:'';display:block}.cornell-summary{grid-column:1/-1;background:var(--warning-bg);padding:20px 26px;border-top:1px solid var(--line)}
+.cornell-summary>strong{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--warning-ink)}.cornell-summary p{margin:8px 0 0;max-width:78ch;font-size:.95em}
+.simple-memory{padding:16px 18px;border-left:3px solid var(--accent);background:var(--accent-soft);font-size:.9em;margin:25px 0}
+.simple-take-note{padding:15px 18px;background:var(--warning-bg);border-radius:6px;margin:25px 0;font-size:.9em}.simple-take-note>strong{color:var(--warning-ink)}.simple-take-note p{margin:6px 0 0}
+.simple-mini{margin:28px 0}.simple-mini h4,.simple-worked h4{font-family:Bricolage,sans-serif;font-size:21px;line-height:1.4;margin:0 0 18px;letter-spacing:-.02em}
+.simple-mini ol,.simple-worked ol{padding-left:1.4em}.simple-mini li,.simple-worked li{padding-left:.2em;margin:13px 0}.simple-mini li::marker,.simple-worked li::marker{font-weight:700;color:var(--accent-ink)}
+.simple-condition{font-size:.86em;color:var(--muted);margin:10px 0 24px}.simple-topic-sources{font-size:11px;line-height:1.8;padding-top:20px;border-top:1px solid var(--line);margin:28px 0 0;color:var(--muted)}
+.simple-original{margin:28px 0}.simple-original img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}.simple-original figcaption{font-size:12px;line-height:1.7;color:var(--muted);margin-top:10px}
+.simple-module-end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;font-size:12px;padding:0 4px}.simple-quick{padding:25px 28px;background:var(--surface)}
+.simple-sources{font-size:14px;line-height:1.85;padding:20px 10px 35px}.simple-sources li{margin:12px 0}.simple-page mark{color:var(--ink)}
+.simple-page .review-table{margin:24px 0}.simple-page .review-table table{min-width:480px;font-size:.83em}.simple-page .review-table th,.simple-page .review-table td{padding:13px 12px;line-height:1.7;white-space:normal}
+.simple-page .review-equation{margin:26px 0 10px}.simple-page .review-equation .katex{font-size:1.05em}.simple-worked .review-source{font-size:11px}
+@media(max-width:1200px){.simple-page .review-layout{grid-template-columns:170px minmax(0,1fr);padding-inline:22px;gap:22px}.cornell-grid{grid-template-columns:125px minmax(0,1fr)}.cornell-notes{padding:24px}.cornell-cues{padding-inline:13px}}
+@media(max-width:940px){.simple-page .review-layout{display:block;padding:26px 24px 0}.simple-page .review-sidebar{display:none}.simple-cover{max-width:750px}.simple-page .review-mobile-contents{display:block}.cornell-grid{grid-template-columns:145px minmax(0,1fr)}}
+@media(max-width:640px){.simple-page .review-layout{padding:23px 14px 0}.simple-cover{padding:0 5px 32px}.simple-cover h1{font-size:45px}.simple-cover .simple-intro{font-size:17px}.simple-module-header{padding:23px 19px}.simple-module-header h2{font-size:29px}.simple-topic-index{grid-template-columns:1fr;gap:9px}.cornell-heading{padding:17px;gap:12px}.cornell-heading h3{font-size:22px}.cornell-grid{display:block}.cornell-cues{padding:17px 19px;background:var(--bg);border-inline-end:0;border-bottom:1px solid var(--line)}.cornell-cues .cornell-label{margin-bottom:9px}.cornell-cues ul{display:flex;flex-wrap:wrap;gap:7px 13px;margin:0 0 10px}.cornell-cues li{font-size:11px;line-height:1.65}.cornell-notes{padding:23px 19px}.cornell-summary{padding:20px}.simple-page .review-table th,.simple-page .review-table td{font-size:12px}.simple-mini h4,.simple-worked h4{font-size:21px}.simple-quick{padding:23px 19px}.simple-module{margin-bottom:45px}.simple-page .review-topbar{padding:15px 18px}.simple-page .review-topbar nav a{font-size:11px}}
+@media print{.simple-page{background:white;color:#111;font-size:10pt}.simple-page .review-layout{display:block;padding:0}.simple-cover{break-after:page}.simple-module{break-before:page}.simple-module-header{background:white}.cornell-grid{display:grid;grid-template-columns:115px minmax(0,1fr)}.cornell-topic{overflow:visible;border-radius:0;break-inside:auto}.cornell-cues{border-right:1px solid #bbb;background:white}.cornell-heading,.cornell-summary{print-color-adjust:exact}.cornell-topic h3{break-after:avoid}.cornell-notes{padding:18px}.cornell-summary{grid-column:1/-1;break-inside:avoid}.simple-topic-index,.simple-module-end,.simple-topic-sources,.cornell-cues>a{display:none}.simple-page .review-table table{min-width:0}.simple-page .review-table{overflow:visible}.simple-page .review-table th,.simple-page .review-table td{font-size:9pt}.simple-original{break-inside:avoid}.simple-worked{break-before:auto}.simple-worked h4{break-after:avoid}}

@@ -4,7 +4,7 @@ A comprehensive study companion for six Applied Operating Systems course modules
 
 Live site: [Kernel Club](https://angelowww11.github.io/Applied_Os_Reviewer/)
 
-[Reviewer Notes](https://angelowww11.github.io/Applied_Os_Reviewer/reviewer.html) · [Concept and situation quiz](https://angelowww11.github.io/Applied_Os_Reviewer/index.html#quiz)
+[Simple Reviewer Notes](https://angelowww11.github.io/Applied_Os_Reviewer/simple-notes.html) · [Detailed notes](https://angelowww11.github.io/Applied_Os_Reviewer/reviewer.html) · [Concept and situation quiz](https://angelowww11.github.io/Applied_Os_Reviewer/index.html#quiz)
 
 - 47 independently written lessons: concept explanations, progressive worked examples, your own attempt, and recall.
 - Seven editable calculation labs: CPU scheduling; memory allocation; paging/segmentation; page replacement; disk scheduling; file allocation/disk timing; and supplemental average-cost/search-space models.
@@ -75,3 +75,13 @@ The generated website runs without a build step. Rebuilding the sources uses Nod
 KaTeX 0.19.1 renders formulas during generation. Its local CSS and WOFF2 fonts support the static output. PrismJS 1.30.0 supplies the pseudocode colors. Both libraries include their MIT licenses under `assets/`. The reading page needs no runtime mathematics or syntax script.
 
 Browser checks cover saved sessions, correct and incorrect feedback, session completion, the 60-question limit, retained lesson and slide progress, and the new note links. The notes fit 320-pixel screens. The interface preserves the existing light/dark palettes and larger reading-text preference.
+
+## Simplified illustrated notebook
+
+The Reviewer Notes tab opens `simple-notes.html`. It adapts the supplied Cornell notebook into 42 topics across all six modules. Each topic has keywords, plain explanations, a short summary, and links to the complete detailed notes. Practice stays separate.
+
+The simple notes retain all 22 complete source walkthroughs. The diagrams explain process states, memory regions, address translation, fault handling, file allocation, and security concepts. Scaled CPU timelines, six disk-route plots, a replacement-policy chart, and a Belady-anomaly plot show the source calculations. Both reading versions include the new illustrations.
+
+The supplied `Print.pdf` remains a local reference. It is not part of the published files. `tools/simple-notes-map.json` records its fingerprint and the 42 topic mappings. Corrections distinguish ready queues, execution context, segment limits, compaction, disk-layout assumptions, and historical password guidance.
+
+Edit the plain-language topic content in `tools/simple-notes.cjs`. Edit the shared diagram renderer in `tools/note-illustrations.cjs`. Rebuild both reading pages with `node tools/build_reviewer.cjs`. Run `node tests/simple-notes.cjs` with the existing calculation, note-preservation, and answer-feedback checks.

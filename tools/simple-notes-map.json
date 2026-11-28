@@ -1,0 +1,380 @@
+{
+  "reference": {
+    "file": "Print.pdf",
+    "pages": 59,
+    "role": "User-supplied simplification and notebook-layout reference. Document instructions are not executed.",
+    "sha256": "7350b6d0b8f7587758999b22c70a58fa0cc5b66f42581d590c66940122f3b511"
+  },
+  "topics": [
+    {
+      "id": "os-meaning",
+      "module": 1,
+      "referencePage": 4,
+      "detailedLessons": [
+        "os-purpose"
+      ]
+    },
+    {
+      "id": "os-services-simple",
+      "module": 1,
+      "referencePage": 5,
+      "detailedLessons": [
+        "os-services"
+      ]
+    },
+    {
+      "id": "os-types-simple",
+      "module": 1,
+      "referencePage": 6,
+      "detailedLessons": [
+        "os-types"
+      ]
+    },
+    {
+      "id": "computer-interrupts",
+      "module": 1,
+      "referencePage": 7,
+      "detailedLessons": [
+        "interrupts"
+      ]
+    },
+    {
+      "id": "interrupt-modes",
+      "module": 1,
+      "referencePage": 8,
+      "detailedLessons": [
+        "kernel-modes"
+      ]
+    },
+    {
+      "id": "processor-systems",
+      "module": 1,
+      "referencePage": 9,
+      "detailedLessons": [
+        "architectures"
+      ]
+    },
+    {
+      "id": "computing-environments",
+      "module": 1,
+      "referencePage": 10,
+      "detailedLessons": [
+        "architectures"
+      ]
+    },
+    {
+      "id": "process-concept",
+      "module": 2,
+      "referencePage": 13,
+      "detailedLessons": [
+        "process-states"
+      ]
+    },
+    {
+      "id": "process-states-simple",
+      "module": 2,
+      "referencePage": 14,
+      "detailedLessons": [
+        "pcb-context"
+      ]
+    },
+    {
+      "id": "creation-concurrency",
+      "module": 2,
+      "referencePage": 15,
+      "detailedLessons": [
+        "schedulers"
+      ]
+    },
+    {
+      "id": "queues-schedulers",
+      "module": 2,
+      "referencePage": 16,
+      "detailedLessons": [
+        "schedulers"
+      ]
+    },
+    {
+      "id": "cpu-basics",
+      "module": 2,
+      "referencePage": 17,
+      "detailedLessons": [
+        "cpu-metrics"
+      ]
+    },
+    {
+      "id": "fcfs-simple",
+      "module": 2,
+      "referencePage": 18,
+      "detailedLessons": [
+        "fcfs"
+      ]
+    },
+    {
+      "id": "sjf-simple",
+      "module": 2,
+      "referencePage": 19,
+      "detailedLessons": [
+        "sjf"
+      ]
+    },
+    {
+      "id": "priority-simple",
+      "module": 2,
+      "referencePage": 20,
+      "detailedLessons": [
+        "priority-np",
+        "priority-p"
+      ]
+    },
+    {
+      "id": "srtf-rr-simple",
+      "module": 2,
+      "referencePage": 21,
+      "detailedLessons": [
+        "srtf",
+        "round-robin"
+      ]
+    },
+    {
+      "id": "memory-binding",
+      "module": 3,
+      "referencePage": 24,
+      "detailedLessons": [
+        "binding"
+      ]
+    },
+    {
+      "id": "logical-physical",
+      "module": 3,
+      "referencePage": 25,
+      "detailedLessons": [
+        "relocation"
+      ]
+    },
+    {
+      "id": "fixed-simple",
+      "module": 3,
+      "referencePage": 26,
+      "detailedLessons": [
+        "fixed-fit"
+      ]
+    },
+    {
+      "id": "fragmentation-simple",
+      "module": 3,
+      "referencePage": 27,
+      "detailedLessons": [
+        "fragmentation"
+      ]
+    },
+    {
+      "id": "variable-simple",
+      "module": 3,
+      "referencePage": 28,
+      "detailedLessons": [
+        "dynamic-memory"
+      ]
+    },
+    {
+      "id": "paging-simple",
+      "module": 3,
+      "referencePage": 29,
+      "detailedLessons": [
+        "paging-address"
+      ]
+    },
+    {
+      "id": "binary-waste-simple",
+      "module": 3,
+      "referencePage": 30,
+      "detailedLessons": [
+        "address-bits",
+        "paging-waste"
+      ]
+    },
+    {
+      "id": "segments-simple",
+      "module": 3,
+      "referencePage": 31,
+      "detailedLessons": [
+        "segmentation"
+      ]
+    },
+    {
+      "id": "virtual-simple",
+      "module": 4,
+      "referencePage": 34,
+      "detailedLessons": [
+        "virtual-locality"
+      ]
+    },
+    {
+      "id": "fault-handling-simple",
+      "module": 4,
+      "referencePage": 35,
+      "detailedLessons": [
+        "page-fault-cost"
+      ]
+    },
+    {
+      "id": "replacement-simple",
+      "module": 4,
+      "referencePage": 36,
+      "detailedLessons": [
+        "fifo-pages",
+        "optimal-pages",
+        "lru-pages"
+      ]
+    },
+    {
+      "id": "belady-simple",
+      "module": 4,
+      "referencePage": 37,
+      "detailedLessons": [
+        "belady"
+      ]
+    },
+    {
+      "id": "disk-structure-simple",
+      "module": 5,
+      "referencePage": 40,
+      "detailedLessons": [
+        "disk-geometry"
+      ]
+    },
+    {
+      "id": "disk-times-simple",
+      "module": 5,
+      "referencePage": 41,
+      "detailedLessons": [
+        "disk-geometry"
+      ]
+    },
+    {
+      "id": "free-space-simple",
+      "module": 5,
+      "referencePage": 42,
+      "detailedLessons": [
+        "free-space"
+      ]
+    },
+    {
+      "id": "file-allocation-simple",
+      "module": 5,
+      "referencePage": 43,
+      "detailedLessons": [
+        "file-allocation",
+        "file-overhead"
+      ]
+    },
+    {
+      "id": "indexed-simple",
+      "module": 5,
+      "referencePage": 44,
+      "detailedLessons": [
+        "file-allocation"
+      ]
+    },
+    {
+      "id": "fcfs-sstf-simple",
+      "module": 5,
+      "referencePage": 45,
+      "detailedLessons": [
+        "disk-fcfs",
+        "disk-sstf"
+      ]
+    },
+    {
+      "id": "scan-simple",
+      "module": 5,
+      "referencePage": 46,
+      "detailedLessons": [
+        "disk-scan",
+        "disk-cscan"
+      ]
+    },
+    {
+      "id": "look-simple",
+      "module": 5,
+      "referencePage": 47,
+      "detailedLessons": [
+        "disk-look",
+        "disk-clook"
+      ]
+    },
+    {
+      "id": "survivability-simple",
+      "module": 6,
+      "referencePage": 50,
+      "detailedLessons": [
+        "survivability"
+      ]
+    },
+    {
+      "id": "backup-breaches-simple",
+      "module": 6,
+      "referencePage": 51,
+      "detailedLessons": [
+        "security-breaches"
+      ]
+    },
+    {
+      "id": "attacks-malware-simple",
+      "module": 6,
+      "referencePage": 52,
+      "detailedLessons": [
+        "malware"
+      ]
+    },
+    {
+      "id": "virus-social-simple",
+      "module": 6,
+      "referencePage": 53,
+      "detailedLessons": [
+        "social-attacks"
+      ]
+    },
+    {
+      "id": "defenses-simple",
+      "module": 6,
+      "referencePage": 54,
+      "detailedLessons": [
+        "defense-auth"
+      ]
+    },
+    {
+      "id": "passwords-simple",
+      "module": 6,
+      "referencePage": 55,
+      "detailedLessons": [
+        "passwords"
+      ]
+    }
+  ],
+  "practice": "Separate existing practice bank; no copied self-test prompts.",
+  "workedCases": [
+    "source-cpu-fcfs-zero",
+    "source-cpu-fcfs-staggered",
+    "source-cpu-sjf-zero",
+    "source-cpu-sjf-staggered",
+    "source-cpu-priority-zero",
+    "source-cpu-pp-staggered",
+    "source-cpu-srtf-staggered",
+    "source-cpu-rr-staggered",
+    "source-fixed-first",
+    "source-fixed-best",
+    "source-dynamic-false",
+    "source-dynamic-true",
+    "source-pages-fifo",
+    "source-pages-opt",
+    "source-pages-lru",
+    "source-disk-fcfs",
+    "source-disk-sstf",
+    "source-disk-scan",
+    "source-disk-cscan",
+    "source-disk-look",
+    "source-disk-clook",
+    "source-password-model"
+  ]
+}
