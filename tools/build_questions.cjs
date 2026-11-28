@@ -97,5 +97,6 @@ questions.sort((a,b)=>a.module-b.module||Number(a.id.split('q')[1])-Number(b.id.
 for(let m=1;m<=6;m++){
  const deck=questions.filter(q=>q.module===m);assert.equal(deck.length,60,`Module ${m}`);assert.equal(new Set(deck.map(q=>q.prompt)).size,60);
 }
+require('./answer-feedback.cjs')(questions);
 fs.writeFileSync(path.join(root,'questions.js'),'/* Reviewed concept, situation, and calculation questions. Build: node tools/build_questions.cjs */\nwindow.OS_QUESTIONS='+JSON.stringify(questions)+';\n');
 console.log(`Built ${questions.length} questions: 60 per module, ${questions.filter(q=>q.kind==='calculation').length} traced calculation cases.`);

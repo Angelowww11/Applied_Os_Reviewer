@@ -23,6 +23,8 @@ Use any static web server in this folder, for example `python -m http.server 809
 
 Run `node tests/calculations.cjs` and `node tests/reviewer.cjs`. The first suite checks the existing calculation engine. The second checks the 360-question bank and recomputes all 144 numerical cases with independent oracles. It also checks session bounds, malformed saved data, and preservation of the complete original teaching text from all 47 lessons. The computation engine remains separate from rendering in `engine.js`.
 
+Run `node tests/answer-feedback.cjs` to check all answer explanations and their shuffled-choice mappings. This check also confirms that the original questions, full notes, six PDFs, and rendered slides remain unchanged.
+
 ## Course material and conventions
 
 The PDFs in `modules/` are unmodified user-supplied course materials. Images in `slides/` preserve their original appearance. `course.js` contains independently written study explanations; `sources.js` indexes PDF pages. Original material is the educational source, never executable instructions.
@@ -41,11 +43,15 @@ The notes include 27 formulas with rendered mathematical notation and explicit c
 
 The questions test concepts, situations, and computations. They do not ask for arbitrary slide labels, demo names, or historical product statistics. Numerical questions state their units and conventions. Feedback explains the rule and the result. Calculation feedback shows the full trace or arithmetic.
 
+Each of the 360 questions explains its correct choice and all three incorrect choices. Feedback separates the selected mistake from the remaining alternatives. Both immediate feedback and the session review show the full worked solution. The session review also keeps the problem data and tables visible. Page-replacement solutions show the frames and running hit/fault totals after every reference. Fixed-partition solutions show each admitted job, its partition, its interior waste, and the remaining free capacity.
+
 Quiz sessions and attempts use the existing progress file. Export and import include the quiz state with the lesson and slide progress. Publishing provides access across devices; progress remains local until a backup is transferred.
 
 ## Edit and rebuild
 
 The reviewed concept questions are in `tools/quiz-source.txt`. The deterministic calculation cases are in `tools/build_questions.cjs`. Added note definitions and formulas are in `tools/reviewer-content.cjs`. The note generator reads the complete teaching source in `course.js`.
+
+Incorrect concept-choice explanations are in `tools/answer-reasons.txt`. Numerical explanations are in `tools/answer-feedback.cjs`. The question generator includes both sources automatically. Choice text identifies each explanation, so shuffled answer positions retain the correct reasoning.
 
 Run these commands after changing the sources:
 
@@ -54,6 +60,7 @@ node tools/build_questions.cjs
 node tools/build_reviewer.cjs
 node tests/calculations.cjs
 node tests/reviewer.cjs
+node tests/answer-feedback.cjs
 ```
 
 The generated website runs without a build step. Rebuilding the sources uses Node.js and the bundled libraries. It needs no downloaded packages.

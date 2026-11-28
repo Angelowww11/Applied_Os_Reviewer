@@ -13,3 +13,18 @@
 
 .sidebar-title .eyebrow,.sidebar-foot .local-badge,#slide-zoom{font-size:11px}
 @media(max-width:650px){.topbar nav button>span:last-child{font-size:11px!important;line-height:1.3}}
+
+/* Keep explanations readable within the existing theme and mobile layout. */
+.answer-explanation{min-width:0;overflow-wrap:anywhere}
+.answer-explanation h4{font:700 17px/1.5 'DM Sans',sans-serif;margin:26px 0 10px;color:var(--ink)}
+.answer-explanation p{line-height:1.85;margin:8px 0}
+.answer-correct{color:var(--positive-ink)}
+.answer-steps{padding-left:1.5em;font-variant-numeric:tabular-nums}
+.answer-mistake{margin:24px 0;padding:0 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.answer-mistake h4{color:var(--danger-ink)}
+.answer-alternatives{padding-left:1.3em;margin:12px 0 24px}
+.answer-alternatives>li{padding:0 0 14px;margin:14px 0;border-bottom:1px solid var(--line);line-height:1.85}
+.answer-alternatives>li:last-child{border-bottom:0;padding-bottom:0}
+.answer-alternatives>li::marker{color:var(--muted)}
+.answer-unanswered{color:var(--muted)}
+.quiz-result-list .quiz-given{color:var(--ink);font-size:15px}
