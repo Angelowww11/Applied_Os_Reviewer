@@ -95,3 +95,13 @@ Use **Shuffle remaining** to mix unanswered questions and choices. Answered ques
 Use **Previous question** to review an earlier answer. Navigation does not add attempts or change the recorded score. Saved sessions keep their order and position.
 
 Run `node tests/question-tools.cjs` to check shuffling and answer preservation. `tests/question-navigation.browser.js` checks the controls in an isolated browser session.
+### Calculation guide
+
+Open **Math guide** from the main navigation, or **Calculations** from the notes.
+The guide uses one process table for all six Module 2 scheduling methods.
+Each interval repeats the input table and labels the arithmetic.
+The guide includes completion, turnaround, waiting, response, averages, busy time, elapsed time, utilization, and throughput.
+Notes, original slides, and separate practice stay available.
+
+Build with `node tools/build_reviewer.cjs`.
+Check the new guide with `node tests/calculation-guide.cjs`.
