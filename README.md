@@ -105,3 +105,19 @@ Notes, original slides, and separate practice stay available.
 
 Build with `node tools/build_reviewer.cjs`.
 Check the new guide with `node tests/calculation-guide.cjs`.
+
+### Inline source images and complete calculation notebook
+
+Both reading views embed all 261 teaching slides beside their mapped topics.
+The images load as the reader approaches them and open at full size when selected.
+The source PDFs and separate Originals view remain available.
+
+The Calculations tab retains the six CPU schedules and adds 33 solved examples across Modules 2–6.
+Each worked step repeats its given table and labels its number sources.
+The notebook includes complete replacement traces, Belady comparisons, unit conversions, disk-route graphs, and file-allocation calculations.
+Practice stays separate.
+
+Build all reading pages with `node tools/build_reviewer.cjs`.
+Run `node tests/expanded-calculations.cjs` to check inline source coverage, image paths, numerical cases, routes, and links.
+Source-image placement comes from `tools/source-notes-map.json` and `tools/inline-source-plates.cjs`.
+Additional calculation lessons live in `tools/calculation-lessons.cjs`.
