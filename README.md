@@ -121,3 +121,9 @@ Build all reading pages with `node tools/build_reviewer.cjs`.
 Run `node tests/expanded-calculations.cjs` to check inline source coverage, image paths, numerical cases, routes, and links.
 Source-image placement comes from `tools/source-notes-map.json` and `tools/inline-source-plates.cjs`.
 Additional calculation lessons live in `tools/calculation-lessons.cjs`.
+### Exam data tables
+
+The quiz presents numerical inputs, page mappings, partition/job lists, request sequences, and conditions in labeled tables.
+Both immediate feedback and the session review show worked steps in a step table.
+The question bank, choices, scoring, and saved-session schema stay unchanged.
+Run `node tests/exam-tables.cjs` and `node tests/answer-feedback.cjs` to check the presentation and explanations.

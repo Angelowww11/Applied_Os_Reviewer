@@ -66,7 +66,7 @@ assert.match(find('m5q25').choiceExplanations['71.8 tracks'],/mean per request/)
 assert.match(find('m6q8').choiceExplanations['100,000 seconds'],/multiplies/);
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert(html.indexOf('answer-feedback.js')<html.indexOf('quiz.js'));
-assert(/answer-feedback\.js\?v=3" defer/.test(html));
+assert(/answer-feedback\.js\?v=20261201-tables" defer/.test(html));
 assert(/questions\.js\?v=3" defer/.test(html));
 assert(/quiz\.css\?v=3/.test(html));
 console.log(`Checked ${bank.length} complete choice explanations, ${states} shuffled feedback states, ${calculations} worked solutions, safe text, unchanged course assets, and retained note explanations.`);
